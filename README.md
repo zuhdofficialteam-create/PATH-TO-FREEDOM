@@ -244,7 +244,7 @@ npm run format     # Prettier
 ## 📄 الرخصة — License
 
 ```
-MIT License — © 2025 ZUHD Essence
+MIT License — © 2026 ZUHD Essence
 ```
 
 ---
