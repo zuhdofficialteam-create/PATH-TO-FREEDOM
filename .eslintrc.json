@@ -1,0 +1,39 @@
+{
+  "env": {
+    "browser": true,
+    "es2022": true
+  },
+  "parserOptions": {
+    "ecmaVersion": 2022,
+    "sourceType": "module"
+  },
+  "rules": {
+    "no-unused-vars":       ["warn", { "argsIgnorePattern": "^_" }],
+    "no-console":           ["warn", { "allow": ["warn", "error", "info"] }],
+    "no-eval":              "error",
+    "no-implied-eval":      "error",
+    "no-new-func":          "error",
+    "no-script-url":        "error",
+    "no-inner-declarations": "error",
+    "prefer-const":         "warn",
+    "eqeqeq":               ["error", "always"],
+    "curly":                "warn",
+
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "document",
+        "property": "write",
+        "message": "Use DOM methods instead of document.write()"
+      }
+    ],
+
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "AssignmentExpression[left.property.name='innerHTML']",
+        "message": "❌ لا تستخدم innerHTML مع بيانات المستخدم — استخدم createElement أو textContent"
+      }
+    ]
+  }
+}

@@ -1,0 +1,121 @@
+/* ===== إصلاحات CSP: نقل جميع الـ inline styles من index.html ===== */
+
+/* 1. start-date-hint */
+#start-date-hint {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* 2. textareas ذات الارتفاع الثابت */
+#spiritual-cost,
+#mental-cost,
+#social-cost {
+  min-height: 65px;
+}
+
+/* 3. form-label inside loops */
+.form-label.red,
+.form-label.teal {
+  margin-bottom: 0.5rem;
+}
+
+/* 4. أبواب الاستبدال - الحالة المبدئية */
+.door-input {
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.door-card.expanded .door-input {
+  max-height: 150px;
+  padding-top: 0.75rem;
+}
+
+/* 5. نموذج الباب المخصص */
+#custom-gate-form {
+  display: none;
+  margin-top: 0.75rem;
+}
+
+/* 6. صف الأزرار في قسم المدونة */
+.blog-write-area .action-row {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 7. بطاقة مركزية في صفحة الإنقاذ */
+#page-7 .card.center-card {
+  text-align: center;
+  padding: 2rem;
+}
+
+/* 8. الاقتباس في صفحة الإنقاذ */
+#page-7 blockquote.quote-block {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+/* 9. تذييل الاقتباسات في كل الصفحات */
+.page-section blockquote footer {
+  font-size: 0.75rem;
+  font-family: 'Cairo', sans-serif;
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+/* 10. شريط أدوات الخريطة */
+.map-canvas-toolbar .btn-sm {
+  font-size: 0.72rem;
+}
+
+/* 11. عرض النقاط الأسبوعية */
+#weekly-score {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+}
+
+/* 12. صف في شريط المتتبع اليومي */
+.tracker-weekly-bar .action-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tracker-weekly-bar .action-row .hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* 13. صفحة الإنقاذ عنوان خاص */
+#page-7 .page-title span {
+  color: var(--red-soft);
+}
+
+/* 14. البطاقة في صفحة الإنقاذ (زر العودة) */
+#page-7 .card.return-card {
+  text-align: center;
+  padding: 2rem;
+}
+
+#page-7 .card.return-card .icon-large {
+  font-size: 3rem;
+  margin-bottom: 0.75rem;
+}
+
+#page-7 .card.return-card .title {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+}
+
+#page-7 .card.return-card .desc {
+  margin-bottom: 1.25rem;
+}
+
+/* 15. أزرار حفظ الباب المخصص */
+#custom-gate-form .action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}

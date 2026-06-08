@@ -1,0 +1,35 @@
+{
+  "name": "مسار التحرر v8.0",
+  "short_name": "مسار v8",
+  "description": "برنامج مسار التحرر v8.0 — علم نفس + إسلام + أبواب التطوير الشخصي",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070A0D",
+  "theme_color": "#C9A84C",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "assets/icons/zuhd-logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/zuhd-logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/zuhd-logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": [
+    "health",
+    "lifestyle",
+    "education"
+  ]
+}

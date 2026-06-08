@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+  <meta name="theme-color" content="#0d1118">
+  <meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
+<meta name="description" content="مسار التحرر — برنامج علمي إسلامي لتحرير الإرادة خلال ٣٠ يوماً">
+<meta name="theme-color" content="#070A0D">
+<meta http-equiv="Content-Security-Policy"
+  content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self'; frame-src https://www.youtube.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/zuhd-logo.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/zuhd-logo.png">
+<title>مسار التحرر — ZUHD Essence</title>
+<meta name="application-name" content="مسار التحرر">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مسار التحرر">
+
+<!-- ⚡ Critical CSS inline: شاشة القفل تظهر فورياً بدون أي طلب شبكة -->
+<style>/* ⚡ Critical CSS — Lock Screen — Inline for instant paint */
+:root{
+  --radius:18px;--radius-sm:12px;--radius-xs:8px;
+  --red-soft:#E85C5C;--green-soft:#4CAF80;
+  --gold:#C9A84C;--gold-light:#E8C87A;--gold-dim:#8A6A28;
+  --gold-glow:rgba(201,168,76,.25);
+  --teal:#2ABFA3;--teal-light:#5ED9C2;--teal-dim:#1A7A6B;
+  --teal-glow:rgba(42,191,163,.2);
+  --bg-deep:#070A0D;--bg-card:#0D1118;--bg-surface:#131822;
+  --border:rgba(201,168,76,.18);
+  --text-primary:#EDE8D8;--text-secondary:#9A9285;--text-muted:#4E4840;
+  --input-bg:rgba(255,255,255,.03);--input-border:rgba(255,255,255,.08);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  background:#070A0D;
+  color:#EDE8D8;
+  font-family:'Cairo',system-ui,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.hidden { display: none !important; }</style>
+
+<!-- 🖼️ Preload: خط أساسي واحد فقط -->
+<link rel="preload" href="assets/fonts/cairo-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cairo-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin onerror="this.remove()">
+
+<!-- 🔄 Non-critical CSS: تحميل غير متزامن (لا يحجب العرض) -->
+<link rel="preload" href="css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/themes.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/base.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/layout.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/components.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/pages.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/responsive.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="css/inline-fixes.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="css/lock.css">
+<!-- noscript fallback -->
+<noscript>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/inline-fixes.css">
+</noscript>
+</head>
+<body>
+<!-- ====== شاشة القفل (نسخة محسنة) ====== -->
+<div id="lock-screen" role="dialog" aria-modal="true" aria-label="شاشة القفل">
+  <div class="lock-backdrop"></div>
+  <div class="lock-container">
+    
+    <!-- الهيرو + الشعار -->
+    <div class="lock-hero">
+      <div class="lock-logo">
+        <span class="lock-logo-emoji">🧭</span>
+      </div>
+      <h1 class="lock-title">مسار التحرر</h1>
+      <p class="lock-tagline">برنامج علمي إسلامي لتحرير الإرادة خلال ٣٠ يوماً</p>
+      <div class="lock-badges">
+        <span class="lock-badge gold">🔐 تشفير عسكري</span>
+        <span class="lock-badge teal">📵 بلا خوادم</span>
+        <span class="lock-badge purple">🧠 علم نفس + روحانية</span>
+      </div>
+    </div>
+
+    <!-- إحصاءات سريعة (موبايل) + عرض سطح المكتب -->
+    <div class="lock-stats-wrapper" id="lock-stats-wrapper">
+      <div class="lock-stats-grid">
+        <div class="stat-card-mini">
+          <span class="stat-value" id="lock-stat-streak">—</span>
+          <span class="stat-label">يوم متتالي 🔥</span>
+        </div>
+        <div class="stat-card-mini">
+          <span class="stat-value" id="lock-stat-clean">—</span>
+          <span class="stat-label">يوم نظيف ✓</span>
+        </div>
+        <div class="stat-card-mini">
+          <span class="stat-value level" id="lock-stat-level">—</span>
+          <span class="stat-label">مستواك</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- اقتباس اليوم + فيديو تعريفي في صف واحد على الشاشات الكبيرة -->
+    <div class="lock-meta-grid">
+      <div class="lock-daily-quote" id="lock-daily-quote">
+        ﴿إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا تَتَنَزَّلُ عَلَيْهِمُ الْمَلَائِكَةُ﴾
+      </div>
+      <div class="lock-video">
+        <div class="lock-video-label">🎥 الفيديو التعريفي</div>
+        <div class="lock-video-placeholder">
+          <span>▶️</span> قريباً
+        </div>
+      </div>
+    </div>
+
+    <!-- بطاقة القفل الرئيسية (مع تبويبات) -->
+    <div class="lock-card">
+      <div class="lock-tabs">
+        <button class="lock-tab active" data-tab="login">🔓 تسجيل الدخول</button>
+        <button class="lock-tab" data-tab="about">ℹ️ عن المشروع</button>
+      </div>
+
+      <!-- محتوى تبويب تسجيل الدخول -->
+      <div class="lock-tab-content active" id="tab-login">
+        <div class="lock-card-icon">🔒</div>
+        <h2 class="lock-card-title" id="lock-card-title">أدخل كلمة المرور</h2>
+        <p class="lock-card-subtitle" id="lock-card-subtitle">للوصول إلى مسار التحرر</p>
+
+        <div id="lock-error-msg" class="lock-error" role="alert"></div>
+        <p class="lock-motivational" id="lock-motivational"></p>
+
+        <!-- PIN dots (يظهران فقط إذا كانت كلمة المرور رقمية) -->
+        <div class="lock-pin-dots" id="lock-pin-dots" style="display: none;">
+          <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+        </div>
+
+        <!-- لوحة الأرقام (يظهر فقط إذا كانت كلمة المرور رقمية) -->
+        <div class="lock-numpad" id="lock-numpad" style="display: none;">
+          <button type="button" data-key="1">١</button><button type="button" data-key="2">٢</button><button type="button" data-key="3">٣</button>
+          <button type="button" data-key="4">٤</button><button type="button" data-key="5">٥</button><button type="button" data-key="6">٦</button>
+          <button type="button" data-key="7">٧</button><button type="button" data-key="8">٨</button><button type="button" data-key="9">٩</button>
+          <button type="button" class="del" data-key="del">⌫</button><button type="button" class="zero" data-key="0">٠</button>
+        </div>
+
+        <div class="lock-divider" id="lock-divider" style="display: none;">أو</div>
+
+        <!-- حقل كلمة المرور النصي -->
+        <div class="lock-input-group" id="lock-text-input-wrap">
+          <input type="password" id="lock-password-input" placeholder="كلمة مرور قوية (4 أحرف على الأقل)" autocomplete="current-password">
+        </div>
+
+        <button id="lock-unlock-btn" class="lock-btn-primary">🔓 فتح التطبيق</button>
+
+        <div class="lock-actions">
+          <button id="btn-remove-lock" class="lock-action-btn hidden">🗑️ حذف كلمة المرور</button>
+          <button class="lock-action-btn" data-action="clear-data">🗑️ مسح جميع البيانات</button>
+        </div>
+
+        <div class="lock-brand">ZUHD Essence</div>
+      </div>
+
+      <!-- محتوى تبويب "عن المشروع" -->
+      <div class="lock-tab-content" id="tab-about">
+        <div class="about-icon">🧠</div>
+        <h3 class="about-title">مسار التحرر – ZUHD Essence</h3>
+        <p class="about-desc">
+          برنامج علمي إسلامي لتحرير الإرادة خلال 30 يوماً، يجمع بين علم النفس السلوكي (حلقة الدوبامين) والمنهج الإسلامي في رحلة شخصية من 9 مراحل. يعمل بالكامل في المتصفح بدون خوادم، مع تشفير عسكري AES-GCM وخصوصية كاملة.
+        </p>
+        <div class="about-features">
+          <span>✅ تشفير AES-GCM 256</span>
+          <span>✅ يعمل بدون إنترنت (PWA)</span>
+          <span>✅ متتبع عادات + شبكة 30 يوم</span>
+          <span>✅ أبواب التطوير الشخصي</span>
+          <span>✅ تصدير مشفر واستيراد</span>
+        </div>
+        <a href="https://github.com/zuhdofficialteam-create/PATH-TO-FREEDOM.git" target="_blank" rel="noopener noreferrer" class="about-github-btn">
+          <span>🐙</span> زيارة المستودع على GitHub
+        </a>
+        <p class="about-version">الإصدار 10.0 · مفتوح المصدر</p>
+      </div>
+    </div>
+
+    <!-- خطوات الاستخدام (تبقى ظاهرة ولكن يمكن إخفاؤها للزائر الأول) -->
+    <div class="lock-how lock-secondary-content">
+      <div class="lock-how-title">كيف تبدأ رحلتك</div>
+      <div class="lock-steps">
+        <div class="step"><span class="step-num">١</span><span class="step-icon">🔑</span><p>ضع كلمة مرور آمنة</p></div>
+        <div class="step"><span class="step-num">٢</span><span class="step-icon">📋</span><p>أكمل المراحل التسع</p></div>
+        <div class="step"><span class="step-num">٣</span><span class="step-icon">🏆</span><p>تابع تقدمك وابنِ عاداتك</p></div>
+      </div>
+    </div>
+
+    <!-- زر "عرض المزيد" للزائر الأول -->
+    <button class="lock-show-more" id="lock-show-more-btn">▼ عرض الإحصاءات والمزيد</button>
+
+    <!-- تذييل الصفحة -->
+    <footer class="lock-footer">
+      <div class="lock-footer-inner">
+        <div class="footer-brand">
+          <img src="assets/icons/zuhd-logo.png" alt="ZUHD Essence" width="40" height="40" loading="lazy">
+          <div>مسار التحرر · ZUHD Essence</div>
+        </div>
+        <div class="footer-copy">جميع الحقوق محفوظة © 2025</div>
+      </div>
+    </footer>
+  </div>
+</div>
+</div>
+<!-- رابط القفز للمحتوى الرئيسي (للقراء الشاشة + لوحة المفاتيح) -->
+<a class="skip-to-content" href="#main-content">انتقل إلى المحتوى الرئيسي</a>
+
+<!-- خلفية -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+<!-- زر القائمة موبايل -->
+<button class="menu-toggle" id="menu-toggle" aria-label="القائمة">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" id="overlay"></div>
+
+<!-- صندوق التحكم -->
+<div class="controls-box" role="complementary" aria-label="أدوات التحكم">
+  <div class="controls-label" data-i18n="controls_theme">الثيم</div>
+  <button class="ctrl-theme-btn active" data-theme-btn="dark"   title="داكن">🌑</button>
+  <button class="ctrl-theme-btn"        data-theme-btn="light"  title="فاتح">☀️</button>
+  <button class="ctrl-theme-btn"        data-theme-btn="ocean"  title="أزرق">🌊</button>
+  <button class="ctrl-theme-btn"        data-theme-btn="forest" title="أخضر">🌿</button>
+  <div class="controls-divider"></div>
+  <button class="ctrl-profile-btn" id="btn-profile"
+          data-i18n-aria="profile_btn_label"
+          aria-label="الملف الشخصي"
+          title="الملف الشخصي">
+    <span class="ctrl-profile-avatar" id="ctrl-avatar-img">👤</span>
+  </button>
+</div>
+
+<!-- الشريط الجانبي -->
+<aside class="sidebar" id="sidebar" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="sidebar-glow"></div>
+  <div class="sidebar-header">
+    <div class="sidebar-brand">
+      <img src="assets/icons/zuhd-logo.png" alt="ZUHD Essence" class="sidebar-logo-img" width="44" height="44" decoding="async">
+      <div>
+        <span class="brand-main">مسار التحرر</span>
+        <span class="brand-sub">ZUHD ESSENCE · v8.0</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-container" aria-label="تنقل الصفحات">
+    <div class="nav-group open" id="navgroup-1">
+      <div class="nav-group-header" data-navgroup="navgroup-1" role="button" tabindex="0" aria-expanded="true">
+        <span class="nav-group-icon" aria-hidden="true">🌱</span>
+        <span class="nav-group-label" data-i18n="nav_group_start">البداية والوعي</span>
+        <span class="nav-group-arrow" aria-hidden="true">▶</span>
+      </div>
+      <div class="nav-group-items">
+        <div class="nav-link active" data-page="1" role="button" tabindex="0" aria-current="page">
+          <span class="nav-num" aria-hidden="true">١</span>
+          <span data-i18n="nav_1">البداية والالتزام</span>
+          <div class="nav-check" id="nc-1" aria-hidden="true"></div>
+        </div>
+        <div class="nav-link" data-page="2" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٢</span>
+          <span data-i18n="nav_2">التشخيص الصادق</span>
+          <div class="nav-check" id="nc-2" aria-hidden="true"></div>
+        </div>
+        <div class="nav-link" data-page="3" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٣</span>
+          <span data-i18n="nav_3">علم الدوبامين</span>
+          <div class="nav-check" id="nc-3" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-group" id="navgroup-2">
+      <div class="nav-group-header" data-navgroup="navgroup-2" role="button" tabindex="0" aria-expanded="false">
+        <span class="nav-group-icon" aria-hidden="true">⚔️</span>
+        <span class="nav-group-label" data-i18n="nav_group_action">التغيير والعمل</span>
+        <span class="nav-group-arrow" aria-hidden="true">▶</span>
+      </div>
+      <div class="nav-group-items">
+        <div class="nav-link" data-page="4" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٤</span>
+          <span data-i18n="nav_4">خطة الاستبدال</span>
+          <div class="nav-check" id="nc-4" aria-hidden="true"></div>
+        </div>
+        <div class="nav-link" data-page="5" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٥</span>
+          <span data-i18n="nav_5">المتتبع اليومي</span>
+          <div class="nav-check" id="nc-5" aria-hidden="true"></div>
+        </div>
+        <div class="nav-link" data-page="6" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٦</span>
+          <span data-i18n="nav_6">تحصين البيئة</span>
+          <div class="nav-check" id="nc-6" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-group" id="navgroup-3">
+      <div class="nav-group-header" data-navgroup="navgroup-3" role="button" tabindex="0" aria-expanded="false">
+        <span class="nav-group-icon" aria-hidden="true">🏆</span>
+        <span class="nav-group-label" data-i18n="nav_group_sustain">الاستمرار والانتصار</span>
+        <span class="nav-group-arrow" aria-hidden="true">▶</span>
+      </div>
+      <div class="nav-group-items">
+        <div class="nav-link" data-page="7" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٧</span>
+          <span data-i18n="nav_7">صفحة الإنقاذ</span>
+          <div class="nav-check" id="nc-7" aria-hidden="true"></div>
+        </div>
+        <div class="nav-link" data-page="8" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٨</span>
+          <span data-i18n="nav_8">شبكة الـ٣٠ يوم</span>
+          <div class="nav-check" id="nc-8" aria-hidden="true"></div>
+        </div>
+        <div class="nav-link" data-page="9" role="button" tabindex="0">
+          <span class="nav-num" aria-hidden="true">٩</span>
+          <span data-i18n="nav_9">التقرير والخريطة</span>
+          <div class="nav-check" id="nc-9" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="sidebar-progress">
+    <div class="progress-label">
+      <span data-i18n="progress_label">تقدمك في المسار</span>
+      <span id="progress-pct">0٪</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <div class="sidebar-points">
+      <span class="points-icon" aria-hidden="true">⭐</span>
+      <span class="points-value" id="sidebar-points-val">0</span>
+      <span class="level-badge" id="sidebar-level">🌱 مبتدئ</span>
+    </div>
+    <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+    <div class="xp-label" id="xp-label">0 / 50</div>
+    <div class="sidebar-storage">
+      <button class="storage-btn" id="btn-export" aria-label="تصدير الجلسة">
+        <span aria-hidden="true">💾</span>
+        <span data-i18n="storage_export">تصدير الجلسة</span>
+      </button>
+      <button class="storage-btn" id="btn-import" aria-label="استيراد الجلسة (JSON فقط)">
+        <span aria-hidden="true">📥</span>
+        <span data-i18n="storage_import">استيراد البيانات</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<!-- المحتوى الرئيسي -->
+<main class="main-content" role="main" id="main-content" tabindex="-1">
+
+  <!-- مؤشر التقدم بين الصفحات -->
+  <div id="page-progress-bar-wrap" aria-label="مؤشر التقدم" role="navigation" style="position:sticky;top:0;z-index:10;background:linear-gradient(to bottom,var(--bg-deep) 70%,transparent);pointer-events:none;">
+    <div class="page-progress-bar" id="page-progress-bar" style="pointer-events:auto;"></div>
+    <div class="ppb-label" id="ppb-label">الصفحة <span id="ppb-current">١</span> من <span>٩</span></div>
+  </div>
+
+
+  <section class="page-section active" id="page-1" aria-label="صفحة البداية">
+    <div class="hero-section">
+      <div class="hero-zuhd">
+        <img src="assets/icons/zuhd-logo.png" alt="ZUHD Essence" class="hero-logo" width="90" height="90" decoding="async">
+      </div>
+      <div class="page-badge" data-i18n="hero_badge">مسار علمي + إسلامي مدمج · ٣٠ يوماً</div>
+      <div class="hero-ornament" aria-hidden="true">— ✦ —</div>
+      <h1 class="hero-title" data-i18n="hero_title">مسار التحرر</h1>
+      <p class="hero-tagline" data-i18n="hero_tagline">من الوعي إلى التغيير — خطوة بخطوة</p>
+      <div class="hero-cards" aria-label="مميزات التطبيق">
+        <span class="hero-mini-card" data-i18n="hero_card_1">٣-٥ دقائق</span>
+        <span class="hero-mini-card" data-i18n="hero_card_2">يومياً</span>
+        <span class="hero-mini-card" data-i18n="hero_card_3">٣٠ يوماً</span>
+        <span class="hero-mini-card" data-i18n="hero_card_4">دورة كاملة</span>
+        <span class="hero-mini-card" data-i18n="hero_card_5">علم نفس + سنّة</span>
+        <span class="hero-mini-card" data-i18n="hero_card_6">حفظ تلقائي</span>
+        <span class="hero-mini-card" data-i18n="hero_card_7">نظام نقاط وشارات</span>
+      </div>
+      <button class="start-btn" data-goto="2" data-i18n="btn_start">ابدأ رحلتك الآن ←</button>
+    </div>
+
+    <div class="section-inner">
+      <div class="divider"></div>
+      <p class="section-title" data-i18n="why_title">لماذا مسار التحرر؟</p>
+
+      <div class="compare-grid">
+        <div>
+          <div class="compare-header bad" data-i18n="compare_bad_title">❌ المنتجات التقليدية</div>
+          <div class="compare-list">
+            <div class="compare-item bad" data-i18n="compare_bad_1">تحفيز بلا آلية</div>
+            <div class="compare-item bad" data-i18n="compare_bad_2">عام وغير شخصي</div>
+            <div class="compare-item bad" data-i18n="compare_bad_3">تجاهل الجانب الروحي</div>
+            <div class="compare-item bad" data-i18n="compare_bad_4">بلا متابعة أو تقارير</div>
+          </div>
+        </div>
+        <div class="compare-vs-center" aria-hidden="true">VS</div>
+        <div>
+          <div class="compare-header good" data-i18n="compare_good_title">✅ مسار التحرر</div>
+          <div class="compare-list">
+            <div class="compare-item good" data-i18n="compare_good_1">علم دوبامين + سنّة نبوية</div>
+            <div class="compare-item good" data-i18n="compare_good_2">خريطة شخصية لكل مستخدم</div>
+            <div class="compare-item good" data-i18n="compare_good_3">تكامل روحي ونفسي وسلوكي</div>
+            <div class="compare-item good" data-i18n="compare_good_4">تقارير ذكية + خريطة تفاعلية</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- سهم التمرير -->
+      <div class="scroll-indicator" id="scroll-indicator" role="button" tabindex="0" aria-label="انتقل للالتزام الأول">
+        <span data-i18n="scroll_hint">انزل لالتزامك الأول</span>
+        <span class="scroll-arrow">⬇</span>
+      </div>
+
+      <!-- بطاقة الالتزام الأول -->
+      <div class="card card-teal" id="commitment-card">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">🤝</div>
+          <div>
+            <div class="card-title" data-i18n="commitment_title">التزامك الأول</div>
+            <div class="card-subtitle" data-i18n="commitment_subtitle">هذه المعلومات تُحفظ وتظهر في خريطتك الشخصية</div>
+          </div>
+        </div>
+
+        <!-- صورة شخصية -->
+        <div class="form-group">
+          <label class="form-label gold" for="photo-input" data-i18n="photo_label">صورتك الشخصية</label>
+          <div class="photo-upload-area" id="photo-upload-area" role="button" tabindex="0" aria-label="رفع صورة شخصية">
+            <div class="photo-preview" id="photo-preview">
+              <div class="photo-placeholder" aria-hidden="true">📷</div>
+              <div class="photo-hint" data-i18n="photo_click">انقر لرفع صورة</div>
+            </div>
+            <input type="file" id="photo-input" accept="image/*" aria-label="اختيار صورة">
+          </div>
+        </div>
+
+        <!-- الاسم -->
+        <div class="form-group">
+          <label class="form-label gold" for="user-name" data-i18n="name_label">اسمك في المسار</label>
+          <input type="text" class="form-input" id="user-name"
+            placeholder="اكتب اسمك أو لقبك هنا..."
+            autocomplete="nickname">
+        </div>
+
+        <!-- اسم المستخدم (handle) -->
+        <div class="form-group">
+          <label class="form-label teal" for="user-handle" data-i18n="handle_label">اسم المستخدم (اختياري)</label>
+          <input type="text" class="form-input" id="user-handle"
+            data-i18n-placeholder="handle_placeholder"
+            placeholder="مثال: @محرر · @ثابت">
+        </div>
+
+        <!-- السبب -->
+        <div class="form-group">
+          <label class="form-label teal" for="user-reason" data-i18n="reason_label">سببك الحقيقي</label>
+          <input type="text" class="form-input" id="user-reason"
+            placeholder="مثال: أريد أن أكون قدوة لأبنائي...">
+        </div>
+
+        <!-- تاريخ البداية -->
+        <div class="form-group">
+          <label class="form-label" for="start-date-input" data-i18n="start_date_label">تاريخ بداية الرحلة</label>
+          <input type="date" class="form-input" id="start-date-input"
+            aria-describedby="start-date-hint">
+          <div id="start-date-hint" class="form-hint">
+            يُحدد الخريطة الزمنية لشبكة الـ30 يوم
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <div></div>
+        <button class="btn btn-gold" data-goto="2" data-i18n="start_diagnosis_btn">ابدأ التشخيص ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٢: التشخيص ========== -->
+  <section class="page-section" id="page-2" aria-label="صفحة التشخيص">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة الثانية</div>
+      <h2 class="page-title"><span class="gold-accent">التشخيص</span> الصادق</h2>
+      <p class="page-desc">أجب بصدق — هذه ليست محاكمة، بل خريطة تساعدك على فهم نفسك</p>
+    </div>
+    <div class="section-inner">
+      <div class="card card-teal">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🗺</div>
+          <div>
+            <div class="card-title">خريطة المحفزات</div>
+            <div class="card-subtitle">متى وأين وكيف تبدأ الرغبة؟</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label" data-i18n="when_label">متى تكون الرغبة أقوى؟</div>
+          <div class="radio-group" id="time-triggers" role="group" aria-label="أوقات الرغبة">
+            <div class="radio-opt" data-val="night"        role="checkbox" tabindex="0" aria-checked="false">🌙 الليل</div>
+            <div class="radio-opt" data-val="morning"      role="checkbox" tabindex="0" aria-checked="false">🌅 الصباح</div>
+            <div class="radio-opt" data-val="alone"        role="checkbox" tabindex="0" aria-checked="false">🚶 الوحدة</div>
+            <div class="radio-opt" data-val="stress"       role="checkbox" tabindex="0" aria-checked="false">😰 التوتر</div>
+            <div class="radio-opt" data-val="bored"        role="checkbox" tabindex="0" aria-checked="false">😑 الملل</div>
+            <div class="radio-opt" data-val="after_failure" role="checkbox" tabindex="0" aria-checked="false">😞 بعد فشل</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <div class="form-label" data-i18n="where_label">أين تكون الرغبة أقوى؟</div>
+          <div class="radio-group" id="place-triggers" role="group" aria-label="أماكن الرغبة">
+            <div class="radio-opt" data-val="room"     role="checkbox" tabindex="0" aria-checked="false">🛏 الغرفة</div>
+            <div class="radio-opt" data-val="bathroom" role="checkbox" tabindex="0" aria-checked="false">🚿 الحمام</div>
+            <div class="radio-opt" data-val="phone"    role="checkbox" tabindex="0" aria-checked="false">📱 الهاتف</div>
+            <div class="radio-opt" data-val="outside"  role="checkbox" tabindex="0" aria-checked="false">🏙 خارج البيت</div>
+            <div class="radio-opt" data-val="work"     role="checkbox" tabindex="0" aria-checked="false">💼 مكان العمل</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label red" for="warning-sign" data-i18n="warning_label">أول علامة تحذيرية قبل الانتكاسة</label>
+          <input type="text" class="form-input" id="warning-sign" placeholder="مثال: أبدأ بالتمرير بلا هدف...">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="intensity-slider">شدة السلوك (١ — ١٠)</label>
+          <div class="slider-wrap">
+            <span aria-hidden="true">١</span>
+            <input type="range" class="intensity-slider" id="intensity-slider" min="1" max="10" value="5"
+              aria-valuemin="1" aria-valuemax="10" aria-valuenow="5">
+            <span aria-hidden="true">١٠</span>
+            <span class="slider-val" id="slider-val" aria-live="polite">5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-red" aria-hidden="true">💸</div>
+          <div><div class="card-title">الثمن الحقيقي</div></div>
+        </div>
+        <div class="quote-block">«ما الثمن الحقيقي الذي يكلّفك هذا السلوك روحياً، نفسياً، اجتماعياً؟»</div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label" for="spiritual-cost">🕌 الأثر الروحي</label>
+            <textarea class="form-textarea" id="spiritual-cost" placeholder="كيف يؤثر على علاقتك بالله؟"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mental-cost">🧠 الأثر النفسي</label>
+            <textarea class="form-textarea" id="mental-cost" placeholder="كيف يؤثر على نفسيتك وتركيزك؟"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="social-cost">👥 الأثر الاجتماعي</label>
+            <textarea class="form-textarea" id="social-cost" placeholder="كيف يؤثر على علاقاتك؟"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="1">← السابق</button>
+        <button class="btn btn-gold"    data-goto="3">علم الدوبامين ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٣: الدوبامين ========== -->
+  <section class="page-section" id="page-3" aria-label="علم الدوبامين">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة الثالثة</div>
+      <h2 class="page-title">علم <span class="gold-accent">الدوبامين</span></h2>
+      <p class="page-desc">فهم الآلية هو أول خطوات الكسر</p>
+    </div>
+    <div class="section-inner">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">⚡</div>
+          <div>
+            <div class="card-title">حلقة الدوبامين</div>
+            <div class="card-subtitle">كيف يخطف دماغك ويكرر السلوك تلقائياً؟</div>
+          </div>
+        </div>
+        <div id="dopamine-diagram" aria-label="مخطط حلقة الدوبامين"></div>
+        <div class="alert alert-gold">
+          <span class="alert-icon" aria-hidden="true">💡</span>
+          <span>الدوبامين لا يُفرز من المتعة نفسها — بل من <strong>التوقف عنها</strong>. هذا هو السبب في أن الشاشة تسحبك حتى قبل أن تفتح التطبيق.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🔄</div>
+          <div>
+            <div class="card-title">الحلقة في حياتك</div>
+            <div class="card-subtitle">من الوقوع إلى الخروج</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="form-label red">🔴 حلقة الإدمان</div>
+            <div class="loop-diagram" role="list">
+              <div class="loop-node danger" role="listitem">المحفّز (خلوة/ملل)</div>
+              <div class="loop-arrow" aria-hidden="true">↓</div>
+              <div class="loop-node danger" role="listitem">الرغبة تشتعل</div>
+              <div class="loop-arrow" aria-hidden="true">↓</div>
+              <div class="loop-node danger" role="listitem">السلوك الضار</div>
+              <div class="loop-arrow" aria-hidden="true">↓</div>
+              <div class="loop-node danger" role="listitem">ذنب + ضعف + تكرار</div>
+            </div>
+          </div>
+          <div>
+            <div class="form-label teal">🟢 حلقة التحرر</div>
+            <div class="loop-diagram" role="list">
+              <div class="loop-node success" role="listitem">المحفّز (نفس الموقف)</div>
+              <div class="loop-arrow" aria-hidden="true">↓</div>
+              <div class="loop-node success" role="listitem">استشعار مراقبة الله لك</div>
+              <div class="loop-arrow" aria-hidden="true">↓</div>
+              <div class="loop-node success" role="listitem">البديل الإيجابي</div>
+              <div class="loop-arrow" aria-hidden="true">↓</div>
+              <div class="loop-node success" role="listitem">قوة + رضا + تكرار ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-teal">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🕌</div>
+          <div>
+            <div class="card-title">الدوبامين الإسلامي</div>
+            <div class="card-subtitle">أعلى مستوى من الرضا المستدام</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card text-center">
+            <div class="icon-lg" aria-hidden="true">🤲</div>
+            <div class="card-title">الصلاة</div>
+            <p class="card-desc">تُفرز الأوكسيتوسين والسيروتونين + تقطع الحلقة فوراً</p>
+          </div>
+          <div class="card text-center">
+            <div class="icon-lg" aria-hidden="true">📖</div>
+            <div class="card-title">القرآن</div>
+            <p class="card-desc">يُعيد برمجة الشبكات العصبية المرتبطة بالإدمان</p>
+          </div>
+          <div class="card text-center">
+            <div class="icon-lg" aria-hidden="true">🏃</div>
+            <div class="card-title">الرياضة</div>
+            <p class="card-desc">تُفرز الإندورفين وتستهلك الطاقة المتراكمة</p>
+          </div>
+        </div>
+        <blockquote class="quote-block">
+          «وَلَمَن صَبَرَ وَغَفَرَ إِنَّ ذَٰلِكَ لَمِنْ عَزْمِ الْأُمُورِ»
+          <footer>الشورى: ٤٣</footer>
+        </blockquote>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="2">← السابق</button>
+        <button class="btn btn-gold"    data-goto="4">خطة الاستبدال ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٤: الاستبدال ========== -->
+  <section class="page-section" id="page-4" aria-label="خطة الاستبدال">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة الرابعة</div>
+      <h2 class="page-title">خطة <span class="teal-accent">الاستبدال</span></h2>
+      <p class="page-desc">لا تُفرّغ فراغاً — بل امْلأه ببديل أقوى</p>
+    </div>
+    <div class="section-inner">
+      <div class="card card-teal">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">🔑</div>
+          <div>
+            <div class="card-title">كلمتك السرية</div>
+            <div class="card-subtitle">كلمة واحدة تضربها فور ظهور الرغبة لتوقف الحلقة</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label gold" for="keyword">اكتب كلمتك السرية أو جملتك القصيرة</label>
+          <input type="text" class="form-input" id="keyword" placeholder="مثال: أنا حر · محرر · لا للعودة · ابني ينتظرني...">
+        </div>
+        <div class="alert alert-gold">
+          <span class="alert-icon" aria-hidden="true">⚡</span>
+          <span>اجعلها كلمة تحرّك فيك شيئاً — ليس مجرد كلمة جميلة</span>
+        </div>
+      </div>
+
+      <!-- أبواب التطوير الشخصي -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🚪</div>
+          <div>
+            <div class="card-title" data-i18n="gates_title">أبواب التطوير الشخصي</div>
+            <div class="card-subtitle" data-i18n="gates_subtitle">اختر بابك وسجّل نشاطك اليومي</div>
+          </div>
+        </div>
+        <div class="gates-grid" id="gates-container">
+          <!-- تُبنى بواسطة gates-module.js -->
+        </div>
+
+        <!-- نموذج إضافة باب مخصص -->
+        <div class="gate-add-section">
+          <button class="btn btn-outline btn-sm" id="btn-add-gate">
+            <span>＋</span>
+            <span data-i18n="gate_add_custom">+ إضافة باب مخصص</span>
+          </button>
+          <div class="custom-gate-form" id="custom-gate-form">
+            <div class="form-group">
+              <input type="text" class="form-input custom-gate-title" id="custom-gate-title"
+                data-i18n-placeholder="gate_custom_title_placeholder"
+                placeholder="اسم الباب الجديد">
+              <input type="text" class="form-input" id="custom-gate-desc"
+                data-i18n-placeholder="gate_custom_desc_placeholder"
+                placeholder="وصف قصير للباب">
+            </div>
+            <div class="action-buttons">
+              <button class="btn btn-gold btn-sm" id="btn-save-custom-gate">حفظ</button>
+              <button class="btn btn-outline btn-sm" id="btn-cancel-gate">إلغاء</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأبواب الكلاسيكية (خطة الاستبدال القديمة) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🔄</div>
+          <div>
+            <div class="card-title">البدائل الفورية</div>
+            <div class="card-subtitle">عند الرغبة — ماذا ستفعل تحديداً؟</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="door-card" role="button" tabindex="0" aria-expanded="false">
+            <span class="door-icon" aria-hidden="true">🕌</span>
+            <div class="door-title">الملاذ الروحي</div>
+            <div class="door-examples">صلاة · ذكر · استغفار · قرآن</div>
+            <div class="door-input">
+              <textarea class="form-textarea" placeholder="ماذا ستفعل تحديداً؟ (ركعتين + استغفار ٣٣ مرة...)"></textarea>
+            </div>
+          </div>
+          <div class="door-card" role="button" tabindex="0" aria-expanded="false">
+            <span class="door-icon" aria-hidden="true">💪</span>
+            <div class="door-title">البديل الجسدي</div>
+            <div class="door-examples">جري · ضغط · مشي سريع</div>
+            <div class="door-input">
+              <textarea class="form-textarea" placeholder="ماذا ستفعل تحديداً؟ (٢٠ ضغطة + شرب ماء...)"></textarea>
+            </div>
+          </div>
+          <div class="door-card" role="button" tabindex="0" aria-expanded="false">
+            <span class="door-icon" aria-hidden="true">📞</span>
+            <div class="door-title">الملاذ الاجتماعي</div>
+            <div class="door-examples">اتصل بصديق · قاطع الوحدة</div>
+            <div class="door-input">
+              <textarea class="form-textarea" placeholder="من ستتصل به؟ أو أين ستذهب؟"></textarea>
+            </div>
+          </div>
+          <div class="door-card" role="button" tabindex="0" aria-expanded="false">
+            <span class="door-icon" aria-hidden="true">🧠</span>
+            <div class="door-title">البديل الذهني</div>
+            <div class="door-examples">كتاب · مهارة · دورة · تعلّم</div>
+            <div class="door-input">
+              <textarea class="form-textarea" placeholder="ماذا ستقرأ أو تتعلم؟"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="3">← السابق</button>
+        <button class="btn btn-gold"    data-goto="5">المتتبع اليومي ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٥: المتتبع اليومي (Modern Redesign) ========== -->
+  <section class="page-section" id="page-5" aria-label="المتتبع اليومي">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة الخامسة</div>
+      <h2 class="page-title">المتتبع <span class="gold-accent">اليومي</span></h2>
+      <p class="page-desc">سجّل عاداتك الأسبوعية — كل تظليل هو انتصار حقيقي</p>
+    </div>
+    <div class="section-inner">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">📊</div>
+          <div>
+            <div class="card-title">العادات الأسبوعية</div>
+            <div class="card-subtitle">انقر على الخلية لتسجيل إنجازك اليومي</div>
+          </div>
+        </div>
+
+        <!-- رأس الأيام -->
+        <div class="tracker-header" aria-hidden="true">
+          <div class="tracker-empty"></div>
+          <div class="tracker-days">
+            <div class="day-label">الأحد</div>
+            <div class="day-label">الإثنين</div>
+            <div class="day-label">الثلاثاء</div>
+            <div class="day-label">الأربعاء</div>
+            <div class="day-label">الخميس</div>
+            <div class="day-label">الجمعة</div>
+            <div class="day-label">السبت</div>
+          </div>
+        </div>
+
+        <!-- الشبكة -->
+        <div class="tracker-grid" id="habit-tracker" role="grid" aria-label="جدول تتبع العادات"></div>
+
+        <!-- شريط النقاط -->
+        <div class="tracker-weekly-bar">
+          <div>
+            <div class="weekly-score-label" data-i18n="weekly_score">النقاط الأسبوعية</div>
+            <div class="weekly-score-value" id="weekly-score" aria-live="polite">0</div>
+          </div>
+          <div class="tracker-hint-row">
+            <div class="tracker-hint-text">
+              ⭐ كل ✓ = نقاط تُضاف لمستواك
+            </div>
+            <button class="btn btn-gold btn-sm" data-goto="6">التالي ←</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="4">← السابق</button>
+        <button class="btn btn-gold"    data-goto="6">تحصين البيئة ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٦: البيئة ========== -->
+  <section class="page-section" id="page-6" aria-label="تحصين البيئة">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة السادسة</div>
+      <h2 class="page-title">تحصين <span class="teal-accent">البيئة</span></h2>
+      <p class="page-desc">البيئة أقوى من الإرادة — غيّر بيئتك قبل نفسك</p>
+    </div>
+    <div class="section-inner">
+      <div class="alert alert-gold">
+        <span class="alert-icon" aria-hidden="true">🧠</span>
+        <span>البحث العلمي يُثبت أن <strong>٩٠٪</strong> من قرارات الانتكاسة تحدث بسبب المحيط — لا ضعف الإرادة.</span>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">📱</div>
+          <div>
+            <div class="card-title">تحصين هاتفك</div>
+            <div class="card-subtitle">انقر على كل بند لتمييزه كمنجز</div>
+          </div>
+        </div>
+        <div class="check-list" id="phone-checks" role="list" aria-label="قائمة تحصين الهاتف"></div>
+      </div>
+      <div class="card card-teal">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🏠</div>
+          <div>
+            <div class="card-title">تحصين مكانك</div>
+            <div class="card-subtitle">بيئتك هي أول خط دفاع</div>
+          </div>
+        </div>
+        <div class="check-list" id="space-checks" role="list" aria-label="قائمة تحصين المكان"></div>
+      </div>
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="5">← السابق</button>
+        <button class="btn btn-gold"    data-goto="7">صفحة الإنقاذ ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٧: الإنقاذ ========== -->
+  <section class="page-section" id="page-7" aria-label="صفحة الإنقاذ الطارئ">
+    <div class="page-hero">
+      <div class="page-badge rescue-badge">🆘 صفحة الطوارئ</div>
+      <h2 class="page-title">صفحة <span class="rescue-title-color">الإنقاذ</span></h2>
+      <p class="page-desc">إذا وقعت — لا تنهار. هذه خطواتك الخمس للعودة</p>
+    </div>
+    <div class="section-inner">
+      <blockquote class="quote-block rescue-quote">
+        «قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا»
+        <footer>الزمر: ٥٣</footer>
+      </blockquote>
+
+      <div class="rescue-protocol">
+        <div class="rescue-title">⚓ بروتوكول العودة — ٥ خطوات فورية</div>
+        <div id="rescue-steps" role="list" aria-label="خطوات الإنقاذ"></div>
+      </div>
+
+      <div class="card return-card">
+        <div class="return-icon" aria-hidden="true">🤲</div>
+        <div class="card-title return-title">ابدأ من هنا الآن</div>
+        <p class="card-desc return-desc">استغفر الله وتب اليه — فهذا يكفي لبداية جديدة</p>
+        <button class="btn btn-gold" id="btn-return" data-goto="8">✓ عدتُ — ابدأ من جديد</button>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="6">← السابق</button>
+        <button class="btn btn-gold"    data-goto="8">شبكة الـ٣٠ يوم ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٨: شبكة الـ٣٠ يوم ========== -->
+  <section class="page-section" id="page-8" aria-label="شبكة الثلاثين يوماً">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة الثامنة</div>
+      <h2 class="page-title">شبكة <span class="gold-accent">الـ٣٠ يوم</span></h2>
+      <p class="page-desc">ظلّل كل يوم تنتصر فيه — الاستمرار يبني القوة</p>
+    </div>
+    <div class="section-inner">
+      <div class="stats-row" role="region" aria-label="إحصائيات التقدم">
+        <div class="stat-card">
+          <div class="stat-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="8"/>
+              <circle class="score-ring-fill" cx="60" cy="60" r="50" fill="none" stroke="var(--gold)" stroke-width="8"
+                stroke-dasharray="377" stroke-dashoffset="377" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="ring-val" id="ring-days" aria-live="polite">0</div>
+          </div>
+          <div class="stat-label" data-i18n="days_done">أيام مكتملة</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="days-done" aria-live="polite">0</div>
+            <div class="stat-label" data-i18n="days_done">أيام مكتملة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="days-left" aria-live="polite">30</div>
+            <div class="stat-label" data-i18n="days_left">متبقية</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="streak-count" aria-live="polite">0</div>
+            <div class="stat-label" data-i18n="streak_label">أيام متتالية</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="completion-pct" aria-live="polite">0٪</div>
+            <div class="stat-label" data-i18n="completion">الإنجاز</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">📅</div>
+          <div>
+            <div class="card-title">شبكة الأيام</div>
+            <div class="card-subtitle">كل خلية = يوم حقيقي من رحلتك — انقر لتظليله</div>
+          </div>
+        </div>
+        <div class="grid-actions">
+          <button class="btn btn-gold btn-sm" id="btn-mark-today">✓ ظلّل اليوم</button>
+          <button class="btn btn-outline btn-sm" id="btn-reset-grid">🔄 إعادة تعيين</button>
+        </div>
+        <div class="thirty-grid" id="thirty-grid" role="grid" aria-label="شبكة الثلاثين يوماً"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-gold" aria-hidden="true">🏅</div>
+          <div>
+            <div class="card-title">شاراتك المكتسبة</div>
+            <div class="card-subtitle">كل شارة = إنجاز حقيقي</div>
+          </div>
+        </div>
+        <div class="badges-grid" id="badges-grid" role="list" aria-label="الشارات المكتسبة"></div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="7">← السابق</button>
+        <button class="btn btn-gold"    data-goto="9">التقرير والخريطة ←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة ٩: التقرير والخريطة ========== -->
+  <section class="page-section" id="page-9" aria-label="التقرير والخريطة الشخصية">
+    <div class="page-hero">
+      <div class="page-badge">الصفحة التاسعة</div>
+      <h2 class="page-title">خريطتك <span class="gold-accent">الشخصية</span></h2>
+      <p class="page-desc">ملخص رحلتك — كل بيانات مسارك في مكان واحد</p>
+    </div>
+    <div class="section-inner">
+      <div class="card personal-map-card">
+        <div class="map-user-header">
+          <div class="map-avatar" id="map-avatar" aria-label="صورة الملف الشخصي">🧑</div>
+          <div>
+            <div class="map-user-name" id="map-user-name">— رحلتك —</div>
+            <div class="map-user-sub"  id="map-user-sub">مسار التحرر</div>
+          </div>
+        </div>
+        <div class="map-details-grid">
+          <div class="map-detail">
+            <span class="map-detail-label">⚡ المحفزات</span>
+            <div class="map-detail-val" id="map-triggers">—</div>
+          </div>
+          <div class="map-detail">
+            <span class="map-detail-label">🎯 السبب الحقيقي</span>
+            <div class="map-detail-val" id="map-reason">—</div>
+          </div>
+          <div class="map-detail">
+            <span class="map-detail-label">🔑 الكلمة السرية</span>
+            <div class="map-detail-val" id="map-keyword">—</div>
+          </div>
+          <div class="map-detail">
+            <span class="map-detail-label">⚠️ علامة الخطر</span>
+            <div class="map-detail-val" id="map-warn">—</div>
+          </div>
+        </div>
+        <div class="map-scores-row" role="region" aria-label="نتائج الرحلة">
+          <div class="map-score-item"><span class="map-score-num" id="ms-days" aria-live="polite">0</span><span class="map-score-label">يوم ✓</span></div>
+          <div class="map-score-item"><span class="map-score-num" id="ms-streak" aria-live="polite">0</span><span class="map-score-label">🔥 streak</span></div>
+          <div class="map-score-item"><span class="map-score-num" id="ms-points" aria-live="polite">0</span><span class="map-score-label">⭐ نقطة</span></div>
+          <div class="map-score-item"><span class="map-score-num" id="ms-habits" aria-live="polite">0</span><span class="map-score-label">عادة ✓</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon icon-teal" aria-hidden="true">🗺</div>
+          <div>
+            <div class="card-title">خريطتك التفاعلية</div>
+            <div class="card-subtitle">اسحب للتحريك · اضغط بإصبعين للتكبير · قابلة للتحميل بجودة 4K</div>
+          </div>
+        </div>
+        <div class="map-canvas-container">
+          <canvas id="interactive-map-canvas" aria-label="خريطة تفاعلية لرحلتك"></canvas>
+          <div class="map-canvas-toolbar" role="toolbar" aria-label="أدوات الخريطة">
+            <button class="btn btn-outline btn-sm" id="btn-map-zoom-in"  aria-label="تكبير">🔍+</button>
+            <button class="btn btn-outline btn-sm" id="btn-map-zoom-out" aria-label="تصغير">🔍−</button>
+            <button class="btn btn-outline btn-sm" id="btn-map-reset"    aria-label="إعادة تعيين">⟳</button>
+            <button class="btn btn-gold    btn-sm" id="btn-map-download" aria-label="تحميل بجودة 4K">⬇️ تحميل 4K</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-nav">
+        <button class="btn btn-outline" data-goto="8">← السابق</button>
+        <button class="btn btn-gold"    data-goto="1">🔄 إعادة البداية</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== صفحة الملف الشخصي (Full Redesign) ========== -->
+  <section class="page-section profile-page" id="page-profile" aria-label="الملف الشخصي">
+    <div class="section-inner">
+
+      <!-- زر الرجوع + أزرار الإعدادات -->
+      <div class="profile-back-row">
+        <button class="btn btn-outline profile-back-btn" id="btn-profile-back">
+          ← <span data-i18n="profile_back">رجوع</span>
+        </button>
+        <div class="profile-actions-row">
+          <button class="btn btn-outline profile-action-btn" data-action="import-session" aria-label="استيراد بيانات الجلسة">
+            <span aria-hidden="true">📥</span>
+            <span data-i18n="profile_import_session">استيراد الجلسة</span>
+          </button>
+          <button class="btn btn-danger profile-action-btn" data-action="clear-data" aria-label="مسح جميع البيانات">
+            <span aria-hidden="true">🗑️</span>
+            <span data-i18n="profile_clear_data">مسح البيانات</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- رأس الملف الشخصي -->
+      <div class="profile-hero">
+        <div class="profile-avatar-wrap" id="profile-avatar-wrap">
+          <span class="profile-avatar-emoji" id="profile-avatar-emoji">🧑</span>
+          <div class="profile-avatar-overlay">📷</div>
+          <input type="file" id="profile-avatar-input" accept="image/*">
+        </div>
+        <div class="profile-hero-info">
+          <h2 class="profile-name" id="profile-name-display">—</h2>
+          <div class="profile-handle" id="profile-handle-display"></div>
+          <div class="profile-level-badge" id="profile-level-badge">🌱 مبتدئ</div>
+          <p class="profile-join-date" id="profile-join-date">—</p>
+        </div>
+      </div>
+
+      <!-- بطاقات الإحصاء -->
+      <div class="profile-stats-grid">
+        <div class="profile-stat-card">
+          <div class="profile-stat-icon">⭐</div>
+          <div class="profile-stat-value" id="pstat-points">0</div>
+          <div class="profile-stat-label" data-i18n="profile_total_points">إجمالي النقاط</div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="profile-stat-icon">🔥</div>
+          <div class="profile-stat-value" id="pstat-streak">0</div>
+          <div class="profile-stat-label" data-i18n="profile_streak">أيام متتالية</div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="profile-stat-icon">📋</div>
+          <div class="profile-stat-value" id="pstat-pages">0/9</div>
+          <div class="profile-stat-label" data-i18n="profile_pages">الصفحات المكتملة</div>
+        </div>
+        <div class="profile-stat-card">
+          <div class="profile-stat-icon">📅</div>
+          <div class="profile-stat-value" id="pstat-days">0</div>
+          <div class="profile-stat-label" data-i18n="profile_days_done">أيام مكتملة</div>
+        </div>
+      </div>
+
+      <!-- شريط XP -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>🏆</span>
+          <span data-i18n="profile_progress_title">مستوى التقدم</span>
+        </div>
+        <div class="profile-xp-row">
+          <span class="profile-xp-label" id="pstat-xp-label">0 XP</span>
+          <span class="profile-xp-level" id="pstat-xp-next">المستوى التالي: 50</span>
+        </div>
+        <div class="profile-xp-bar-bg">
+          <div class="profile-xp-bar-fill" id="pstat-xp-fill"></div>
+        </div>
+      </div>
+
+      <!-- شبكة التتبع المصغّرة (30 يوم) -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>📅</span>
+          <span data-i18n="profile_grid_title">شبكة التتبع — ٣٠ يوم</span>
+        </div>
+        <div class="profile-tracking-grid" id="profile-mini-grid" aria-label="شبكة 30 يوم مصغّرة">
+          <!-- تُبنى بواسطة profile.js -->
+        </div>
+      </div>
+
+      <!-- المتابعة اليومية -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>📝</span>
+          <span data-i18n="profile_daily_title">المتابعة اليومية</span>
+        </div>
+        <div class="blog-write-area">
+          <textarea class="form-textarea" id="daily-textarea" rows="3"
+            data-i18n-placeholder="daily_note_placeholder"
+            placeholder="كيف حالك اليوم؟ ما الذي حدث؟"></textarea>
+          <div class="action-row">
+            <button class="btn btn-teal btn-sm" id="btn-save-daily" data-i18n="daily_save_btn">تسجيل اليوم</button>
+            <button class="btn btn-outline btn-sm" id="btn-export-daily" aria-label="تصدير اليوميات">📤 <span data-i18n="profile_daily_export">تصدير</span></button>
+            <button class="btn btn-outline btn-sm" id="btn-import-daily" aria-label="استيراد اليوميات">📥 <span data-i18n="profile_daily_import">استيراد</span></button>
+          </div>
+        </div>
+        <div id="profile-daily-entries"></div>
+      </div>
+
+      <!-- المدونة الشخصية -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>✍️</span>
+          <span data-i18n="profile_blog_title">مدونتك الشخصية</span>
+        </div>
+        <div class="blog-write-area">
+          <textarea class="form-textarea" id="blog-textarea" rows="4"
+            data-i18n-placeholder="blog_write_placeholder"
+            placeholder="اكتب تأملاتك اليوم..."></textarea>
+          <div class="action-row">
+            <button class="btn btn-gold btn-sm" id="btn-save-blog" data-i18n="blog_save_btn">حفظ</button>
+            <button class="btn btn-outline btn-sm" id="btn-export-blog" aria-label="تصدير المدونة">📤 <span data-i18n="profile_blog_export">تصدير</span></button>
+            <button class="btn btn-outline btn-sm" id="btn-import-blog" aria-label="استيراد المدونة">📥 <span data-i18n="profile_blog_import">استيراد</span></button>
+          </div>
+        </div>
+        <div id="profile-blog-entries"></div>
+      </div>
+
+      <!-- الشارات -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>🎖</span>
+          <span data-i18n="profile_badges">الشارات المكتسبة</span>
+        </div>
+        <div class="profile-badges-grid" id="profile-badges-grid">
+          <p class="profile-empty-msg" data-i18n="profile_no_badges">لم تكسب شارات بعد — استمر في رحلتك!</p>
+        </div>
+      </div>
+
+      <!-- المعلومات الشخصية -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>📝</span>
+          <span data-i18n="profile_personal_info">المعلومات الشخصية</span>
+        </div>
+        <div class="profile-info-grid">
+          <div class="profile-info-row">
+            <span class="profile-info-key" data-i18n="profile_reason">دافع التغيير</span>
+            <span class="profile-info-val" id="pinfo-reason">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-key" data-i18n="profile_keyword">الكلمة المفتاحية</span>
+            <span class="profile-info-val" id="pinfo-keyword">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-key" data-i18n="profile_warn">علامة التحذير</span>
+            <span class="profile-info-val" id="pinfo-warn">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-key" data-i18n="profile_start_date">تاريخ البداية</span>
+            <span class="profile-info-val" id="pinfo-start-date">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- خريطة المحفزات -->
+      <div class="profile-card">
+        <div class="profile-card-title">
+          <span>🗺</span>
+          <span data-i18n="profile_triggers_map">خريطة المحفزات</span>
+        </div>
+        <div class="profile-map-section" id="profile-map-container">
+          <canvas id="profile-map-canvas" class="profile-map-canvas"></canvas>
+        </div>
+        <div class="profile-triggers-row">
+          <div class="profile-triggers-group">
+            <span class="profile-triggers-label" data-i18n="profile_time_triggers">محفزات الوقت</span>
+            <div class="profile-tags" id="ptriggers-time">—</div>
+          </div>
+          <div class="profile-triggers-group">
+            <span class="profile-triggers-label" data-i18n="profile_place_triggers">محفزات المكان</span>
+            <div class="profile-tags" id="ptriggers-place">—</div>
+          </div>
+        </div>
+        <div class="action-row" style="margin-top:1rem;flex-wrap:wrap;gap:0.5rem;">
+          <button class="btn btn-outline btn-sm" id="btn-download-map-hd" aria-label="تحميل الخريطة بجودة عالية">🖼️ <span data-i18n="map_download">تحميل الخريطة</span></button>
+          <button class="btn btn-outline btn-sm" id="btn-export-triggers" aria-label="تصدير المحفزات">📤 <span data-i18n="profile_triggers_export">تصدير المحفزات</span></button>
+          <button class="btn btn-outline btn-sm" id="btn-import-triggers" aria-label="استيراد المحفزات">📥 <span data-i18n="profile_triggers_import">استيراد المحفزات</span></button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icons/zuhd-logo.png" alt="ZUHD Essence" class="footer-logo-img" width="48" height="48" loading="lazy">
+      <div class="footer-brand-text">
+        <span class="footer-brand-name">مسار التحرر · ZUHD Essence</span>
+        <span class="footer-tagline" data-i18n="footer_tagline">الدوبامين الإسلامي — من الوعي إلى التغيير</span>
+      </div>
+    </div>
+    <div class="footer-social" aria-label="وسائل التواصل الاجتماعي">
+      <a href="https://x.com/ZEssence3538" class="social-btn" aria-label="X (Twitter)" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/zuhdessence/" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@zuhdmind" class="social-btn" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/zuhd-essence-b631393b1/" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+      </a>
+    </div>
+    <div class="footer-links">
+      <span data-i18n="footer_science">🧠 مبني على علم النفس السلوكي</span>
+      <span class="footer-separator" aria-hidden="true">·</span>
+      <span data-i18n="footer_islam">📖 وفق المنهج الإسلامي</span>
+    </div>
+    <div class="footer-copy" data-i18n="footer_copy">جميع الحقوق محفوظة © ZUHD Essence 2026</div>
+  </div>
+</footer>
+
+<!-- Achievement Popup -->
+<div class="achievement-popup" id="achievement-popup" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="achievement-icon" aria-hidden="true">🏅</div>
+  <div>
+    <div class="achievement-title" id="achievement-title">إنجاز!</div>
+    <div class="achievement-desc"  id="achievement-desc"></div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+<!-- Entry Point -->
+<script type="module" src="js/main.js"></script>
+
+<!-- تفعيل تبويبات شاشة القفل -->
+<script src="js/lock-tabs.js" defer></script>
+
+</body>
+</html>

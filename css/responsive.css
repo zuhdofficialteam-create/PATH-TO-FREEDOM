@@ -1,0 +1,459 @@
+/* responsive.css — Media Queries */
+.report-subtitle { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+
+.pattern-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.pattern-label { font-size: 0.8rem; color: var(--text-secondary); width: 120px; flex-shrink: 0; }
+.pattern-bar-bg { flex: 1; height: 6px; background: var(--bg-surface); border-radius: 10px; overflow: hidden; }
+.pattern-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--teal)); border-radius: 10px; transition: width 1s cubic-bezier(0.4,0,0.2,1); }
+.pattern-value { font-size: 0.75rem; color: var(--text-muted); width: 40px; text-align: left; }
+
+.rec-card {
+  display: flex;
+  gap: 1rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 0.75rem;
+  transition: var(--transition);
+}
+.rec-card:hover { border-color: var(--border); background: var(--bg-hover); }
+.rec-icon { font-size: 1.5rem; flex-shrink: 0; }
+.rec-priority { font-size: 0.68rem; font-weight: 700; margin-bottom: 4px; }
+.rec-priority.high { color: var(--red-soft); }
+.rec-priority.medium { color: var(--gold); }
+.rec-priority.low { color: var(--teal); }
+.rec-title { font-weight: 700; font-size: 0.88rem; color: var(--text-primary); margin-bottom: 4px; }
+.rec-desc { font-size: 0.78rem; color: var(--text-secondary); }
+
+.export-bar { display: flex; gap: 0.75rem; justify-content: center; margin-top: 1.5rem; flex-wrap: wrap; }
+
+/* ======= TOAST ======= */
+#toast-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  animation: toastIn 0.3s ease;
+  white-space: nowrap;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ======= FOOTER ======= */
+footer {
+  position: relative;
+  z-index: 1;
+  background: #07090d;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 2.25rem 2rem 2rem;
+  margin-right: var(--sidebar-width);
+  transition: margin-right 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.footer-inner {
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+/* Brand row: logo + name + tagline stacked centered */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+.footer-brand-text { display: flex; flex-direction: column; gap: 0.18rem; text-align: right; }
+.footer-brand-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1.25;
+}
+.footer-tagline {
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.42);
+  line-height: 1.5;
+}
+
+/* Social Icons row */
+.footer-social {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-btn {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.45);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  transform: translateY(-2px);
+}
+
+.social-btn svg {
+  width: 15px; height: 15px;
+  fill: currentColor;
+}
+
+/* Links / badges row */
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.footer-separator { color: rgba(255,255,255,0.2); font-size: 0.75rem; }
+
+/* Copyright */
+.footer-copy {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 0.01em;
+}
+
+
+/* ======= PRINT STYLES ======= */
+@media print {
+  .sidebar, .controls-box, .menu-toggle, .bg-orbs, #particles-canvas,
+  .page-nav, .btn, .toast, #toast-container, .achievement-popup, footer { display: none !important; }
+  .main-content { margin: 0 !important; padding: 1rem !important; }
+  .page-section { display: block !important; }
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 900px) {
+  :root { --sidebar-width: 0px; }
+
+  .sidebar {
+    transform: translateX(calc(100% + 10px));
+    width: 280px;
+  }
+  .sidebar.open { transform: translateX(0); }
+  [dir="ltr"] .sidebar { right: auto; left: -290px; border-right: 1px solid var(--border); border-left: none; }
+  [dir="ltr"] .sidebar.open { left: 0; }
+
+  .main-content { margin-right: 0; padding: 1rem 1.25rem 5rem; }
+  footer { margin-right: 0; }
+  .menu-toggle { display: flex; }
+
+  .controls-box {
+    bottom: 1.2rem;
+    left: 50%;
+    top: auto;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 0.5rem 0.75rem;
+    border-radius: 30px;
+  }
+  .controls-divider { width: 1px; height: 100%; margin: 0 0.3rem; }
+  .controls-label { display: none; }
+
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+  .tracker-grid { grid-template-columns: 100px repeat(7, 1fr); }
+  .tracker-empty { width: 100px; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-vs-center { display: none; }
+  .map-score-row { grid-template-columns: repeat(2, 1fr); }
+  .map-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .thirty-day-grid { grid-template-columns: repeat(6, 1fr); }
+  .tracker-grid { grid-template-columns: 85px repeat(7, 1fr); }
+  .tracker-empty { width: 85px; }
+  .score-display { flex-direction: column; }
+  .main-content { padding: 0.75rem 1rem 5rem; }
+}
+
+/* LTR adjustments */
+[dir="ltr"] .main-content { margin-right: 0; margin-left: var(--sidebar-width); }
+[dir="ltr"] .sidebar { right: auto; left: 0; border-left: none; border-right: 1px solid var(--border); }
+[dir="ltr"] footer { margin-right: 0; margin-left: var(--sidebar-width); }
+[dir="ltr"] .nav-link::before { right: auto; left: 0; }
+[dir="ltr"] .quote-block { border-right: none; border-left: 3px solid var(--gold); }
+[dir="ltr"] .controls-box { left: auto; right: 1.25rem; }
+
+@media (max-width: 900px) {
+  [dir="ltr"] .controls-box { right: auto; left: 50%; transform: translateX(-50%); top: auto; bottom: 1.2rem; }
+}
+
+/* ============================================================
+   v5.0 — Storage Action Buttons (Sidebar)
+============================================================ */
+.sidebar-storage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.storage-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg-hover);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-family: 'Cairo', sans-serif;
+  cursor: pointer;
+  transition: var(--transition);
+  width: 100%;
+  text-align: start;
+}
+
+.storage-btn:hover {
+  background: var(--bg-elevated);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+.storage-btn span:first-child {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   v6.0 — تحسينات الاستجابة للهاتف واللوح (RTL عربي فقط)
+============================================================ */
+
+/* حذف أنماط LTR غير المستخدمة لأن التطبيق عربي فقط */
+[dir="ltr"] * { display: revert; }
+
+/* --- تحسينات الهاتف (< 480px) --- */
+@media (max-width: 480px) {
+  .section-inner {
+    padding: 1rem 0.875rem;
+  }
+
+  .profile-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  .profile-stat-card {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .profile-stat-value {
+    font-size: 1.4rem;
+  }
+
+  .profile-hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .profile-hero-info {
+    align-items: center;
+  }
+
+  .profile-back-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .profile-actions-row {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: flex-start;
+  }
+
+  .profile-action-btn {
+    font-size: 0.78rem;
+    padding: 0.45rem 0.75rem;
+  }
+
+  .action-row {
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .btn-sm {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.7rem;
+  }
+
+  .controls-box {
+    bottom: 0.75rem;
+    padding: 0.4rem 0.6rem;
+    gap: 0.35rem;
+  }
+
+  .ctrl-theme-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.85rem;
+  }
+
+  .sidebar {
+    width: 260px;
+  }
+
+  .thirty-day-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+
+  .profile-tracking-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+
+  .page-nav {
+    gap: 0.5rem;
+  }
+
+  .page-nav .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* --- تحسينات اللوح (768px - 1024px) --- */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .profile-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section-inner {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .controls-box {
+    padding: 0.6rem 0.9rem;
+  }
+
+  .profile-map-canvas {
+    min-height: 220px;
+  }
+}
+
+/* --- تحسين خاص بالمس (touch) --- */
+@media (hover: none) and (pointer: coarse) {
+  .btn, button, .nav-link, .ctrl-theme-btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .door-card {
+    cursor: pointer;
+  }
+
+  .nav-link {
+    padding: 0.65rem 1rem;
+  }
+}
+
+/* --- تحسين تجربة الكتابة العربية --- */
+textarea, input[type="text"], input[type="password"] {
+  font-size: max(16px, 1rem); /* يمنع التكبير التلقائي في iOS */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* --- تحسين الخريطة التفاعلية --- */
+.profile-map-canvas {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 200px;
+  border-radius: var(--radius-sm);
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* --- أزرار الملف الشخصي المحسّنة --- */
+.profile-card .action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.profile-card .btn-outline {
+  border-color: var(--border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  padding: 0.4rem 0.75rem;
+  transition: var(--transition);
+}
+
+.profile-card .btn-outline:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-glow);
+}
+
+/* --- إزالة مؤشرات LTR --- */
+[dir="ltr"] .quote-block,
+[dir="ltr"] .controls-box,
+[dir="ltr"] .main-content,
+[dir="ltr"] footer,
+[dir="ltr"] .sidebar {
+  /* إعادة تعيين لأن التطبيق RTL فقط */
+  margin-right: revert;
+  margin-left: revert;
+  left: revert;
+  right: revert;
+}
